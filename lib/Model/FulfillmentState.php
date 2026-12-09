@@ -33,7 +33,7 @@ use \PostFinanceCheckout\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.2.3
+ * @version     5.3.0
  */
 class FulfillmentState
 {
@@ -48,6 +48,8 @@ class FulfillmentState
 
     public const FAILED = 'FAILED';
 
+    public const CANCELED = 'CANCELED';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -58,7 +60,8 @@ class FulfillmentState
             self::CREATING,
             self::TRACKING,
             self::FULFILLED,
-            self::FAILED
+            self::FAILED,
+            self::CANCELED
         ];
     }
 }

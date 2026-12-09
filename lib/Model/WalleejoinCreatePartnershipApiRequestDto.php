@@ -35,7 +35,7 @@ use \PostFinanceCheckout\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.2.3
+ * @version     5.3.0
  * @implements \ArrayAccess<string, mixed>
  */
 class WalleejoinCreatePartnershipApiRequestDto implements ModelInterface, ArrayAccess, \JsonSerializable
@@ -57,6 +57,8 @@ class WalleejoinCreatePartnershipApiRequestDto implements ModelInterface, ArrayA
     protected static $openAPITypes = [
         'email_message' => 'string',
         'partner_account_id' => 'int',
+        'merchant_account_name' => 'string',
+        'merchant_address' => '\PostFinanceCheckout\Sdk\Model\SpaceAddressCreate',
         'pricing_profile_sell_rate_id' => 'int',
         'subscription_product_id' => 'int',
         'merchant_email_address' => 'string'
@@ -72,6 +74,8 @@ class WalleejoinCreatePartnershipApiRequestDto implements ModelInterface, ArrayA
     protected static $openAPIFormats = [
         'email_message' => null,
         'partner_account_id' => 'int64',
+        'merchant_account_name' => null,
+        'merchant_address' => null,
         'pricing_profile_sell_rate_id' => 'int64',
         'subscription_product_id' => 'int64',
         'merchant_email_address' => null
@@ -85,6 +89,8 @@ class WalleejoinCreatePartnershipApiRequestDto implements ModelInterface, ArrayA
     protected static array $openAPINullables = [
         'email_message' => false,
         'partner_account_id' => false,
+        'merchant_account_name' => false,
+        'merchant_address' => false,
         'pricing_profile_sell_rate_id' => false,
         'subscription_product_id' => false,
         'merchant_email_address' => false
@@ -178,6 +184,8 @@ class WalleejoinCreatePartnershipApiRequestDto implements ModelInterface, ArrayA
     protected static $attributeMap = [
         'email_message' => 'emailMessage',
         'partner_account_id' => 'partnerAccountId',
+        'merchant_account_name' => 'merchantAccountName',
+        'merchant_address' => 'merchantAddress',
         'pricing_profile_sell_rate_id' => 'pricingProfileSellRateId',
         'subscription_product_id' => 'subscriptionProductId',
         'merchant_email_address' => 'merchantEmailAddress'
@@ -191,6 +199,8 @@ class WalleejoinCreatePartnershipApiRequestDto implements ModelInterface, ArrayA
     protected static $setters = [
         'email_message' => 'setEmailMessage',
         'partner_account_id' => 'setPartnerAccountId',
+        'merchant_account_name' => 'setMerchantAccountName',
+        'merchant_address' => 'setMerchantAddress',
         'pricing_profile_sell_rate_id' => 'setPricingProfileSellRateId',
         'subscription_product_id' => 'setSubscriptionProductId',
         'merchant_email_address' => 'setMerchantEmailAddress'
@@ -204,6 +214,8 @@ class WalleejoinCreatePartnershipApiRequestDto implements ModelInterface, ArrayA
     protected static $getters = [
         'email_message' => 'getEmailMessage',
         'partner_account_id' => 'getPartnerAccountId',
+        'merchant_account_name' => 'getMerchantAccountName',
+        'merchant_address' => 'getMerchantAddress',
         'pricing_profile_sell_rate_id' => 'getPricingProfileSellRateId',
         'subscription_product_id' => 'getSubscriptionProductId',
         'merchant_email_address' => 'getMerchantEmailAddress'
@@ -268,6 +280,8 @@ class WalleejoinCreatePartnershipApiRequestDto implements ModelInterface, ArrayA
     {
         $this->setIfExists('email_message', $data ?? [], null);
         $this->setIfExists('partner_account_id', $data ?? [], null);
+        $this->setIfExists('merchant_account_name', $data ?? [], null);
+        $this->setIfExists('merchant_address', $data ?? [], null);
         $this->setIfExists('pricing_profile_sell_rate_id', $data ?? [], null);
         $this->setIfExists('subscription_product_id', $data ?? [], null);
         $this->setIfExists('merchant_email_address', $data ?? [], null);
@@ -365,6 +379,60 @@ class WalleejoinCreatePartnershipApiRequestDto implements ModelInterface, ArrayA
             throw new \InvalidArgumentException('non-nullable partner_account_id cannot be null');
         }
         $this->container['partner_account_id'] = $partner_account_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchant_account_name
+     *
+     * @return string|null
+     */
+    public function getMerchantAccountName()
+    {
+        return $this->container['merchant_account_name'];
+    }
+
+    /**
+     * Sets merchant_account_name
+     *
+     * @param string|null $merchant_account_name The name of the subaccount created for the merchant. Only used for ISV partnerships when a merchant email address is provided. If empty, a generated name is used.
+     *
+     * @return self
+     */
+    public function setMerchantAccountName($merchant_account_name)
+    {
+        if (is_null($merchant_account_name)) {
+            throw new \InvalidArgumentException('non-nullable merchant_account_name cannot be null');
+        }
+        $this->container['merchant_account_name'] = $merchant_account_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchant_address
+     *
+     * @return \PostFinanceCheckout\Sdk\Model\SpaceAddressCreate|null
+     */
+    public function getMerchantAddress()
+    {
+        return $this->container['merchant_address'];
+    }
+
+    /**
+     * Sets merchant_address
+     *
+     * @param \PostFinanceCheckout\Sdk\Model\SpaceAddressCreate|null $merchant_address merchant_address
+     *
+     * @return self
+     */
+    public function setMerchantAddress($merchant_address)
+    {
+        if (is_null($merchant_address)) {
+            throw new \InvalidArgumentException('non-nullable merchant_address cannot be null');
+        }
+        $this->container['merchant_address'] = $merchant_address;
 
         return $this;
     }

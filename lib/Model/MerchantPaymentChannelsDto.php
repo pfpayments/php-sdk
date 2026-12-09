@@ -35,7 +35,7 @@ use \PostFinanceCheckout\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.2.3
+ * @version     5.3.0
  * @implements \ArrayAccess<string, mixed>
  */
 class MerchantPaymentChannelsDto implements ModelInterface, ArrayAccess, \JsonSerializable
@@ -55,7 +55,7 @@ class MerchantPaymentChannelsDto implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
-        'sales_channels' => '\PostFinanceCheckout\Sdk\Model\SalesChannel[]',
+        'sales_channels' => '\PostFinanceCheckout\Sdk\Model\SalesChannelType[]',
         'expected_yearly_turnover_currency_range' => 'string',
         'average_basket_value' => 'string'
     ];
@@ -304,7 +304,7 @@ class MerchantPaymentChannelsDto implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets sales_channels
      *
-     * @return \PostFinanceCheckout\Sdk\Model\SalesChannel[]|null
+     * @return \PostFinanceCheckout\Sdk\Model\SalesChannelType[]|null
      */
     public function getSalesChannels()
     {
@@ -314,7 +314,7 @@ class MerchantPaymentChannelsDto implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets sales_channels
      *
-     * @param \PostFinanceCheckout\Sdk\Model\SalesChannel[]|null $sales_channels The channels through which the merchant accepts payments.
+     * @param \PostFinanceCheckout\Sdk\Model\SalesChannelType[]|null $sales_channels The channels through which the merchant accepts payments.
      *
      * @return self
      */

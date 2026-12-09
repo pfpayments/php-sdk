@@ -35,7 +35,7 @@ use \PostFinanceCheckout\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.2.3
+ * @version     5.3.0
  * @implements \ArrayAccess<string, mixed>
  */
 class ChargeAttemptProjection implements ModelInterface, ArrayAccess, \JsonSerializable
@@ -83,7 +83,8 @@ class ChargeAttemptProjection implements ModelInterface, ArrayAccess, \JsonSeria
         'next_update_on' => '\DateTime',
         'failure_reason' => '\PostFinanceCheckout\Sdk\Model\FailureReason',
         'customers_presence' => '\PostFinanceCheckout\Sdk\Model\CustomersPresence',
-        'failed_on' => '\DateTime'
+        'failed_on' => '\DateTime',
+        'transaction_amounts' => '\PostFinanceCheckout\Sdk\Model\TransactionAmounts'
     ];
 
     /**
@@ -122,7 +123,8 @@ class ChargeAttemptProjection implements ModelInterface, ArrayAccess, \JsonSeria
         'next_update_on' => 'date-time',
         'failure_reason' => null,
         'customers_presence' => null,
-        'failed_on' => 'date-time'
+        'failed_on' => 'date-time',
+        'transaction_amounts' => null
     ];
 
     /**
@@ -159,7 +161,8 @@ class ChargeAttemptProjection implements ModelInterface, ArrayAccess, \JsonSeria
         'next_update_on' => false,
         'failure_reason' => false,
         'customers_presence' => false,
-        'failed_on' => false
+        'failed_on' => false,
+        'transaction_amounts' => false
     ];
 
     /**
@@ -276,7 +279,8 @@ class ChargeAttemptProjection implements ModelInterface, ArrayAccess, \JsonSeria
         'next_update_on' => 'nextUpdateOn',
         'failure_reason' => 'failureReason',
         'customers_presence' => 'customersPresence',
-        'failed_on' => 'failedOn'
+        'failed_on' => 'failedOn',
+        'transaction_amounts' => 'transactionAmounts'
     ];
 
     /**
@@ -313,7 +317,8 @@ class ChargeAttemptProjection implements ModelInterface, ArrayAccess, \JsonSeria
         'next_update_on' => 'setNextUpdateOn',
         'failure_reason' => 'setFailureReason',
         'customers_presence' => 'setCustomersPresence',
-        'failed_on' => 'setFailedOn'
+        'failed_on' => 'setFailedOn',
+        'transaction_amounts' => 'setTransactionAmounts'
     ];
 
     /**
@@ -350,7 +355,8 @@ class ChargeAttemptProjection implements ModelInterface, ArrayAccess, \JsonSeria
         'next_update_on' => 'getNextUpdateOn',
         'failure_reason' => 'getFailureReason',
         'customers_presence' => 'getCustomersPresence',
-        'failed_on' => 'getFailedOn'
+        'failed_on' => 'getFailedOn',
+        'transaction_amounts' => 'getTransactionAmounts'
     ];
 
     /**
@@ -439,6 +445,7 @@ class ChargeAttemptProjection implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('failure_reason', $data ?? [], null);
         $this->setIfExists('customers_presence', $data ?? [], null);
         $this->setIfExists('failed_on', $data ?? [], null);
+        $this->setIfExists('transaction_amounts', $data ?? [], null);
     }
 
     /**
@@ -1272,6 +1279,33 @@ class ChargeAttemptProjection implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable failed_on cannot be null');
         }
         $this->container['failed_on'] = $failed_on;
+
+        return $this;
+    }
+
+    /**
+     * Gets transaction_amounts
+     *
+     * @return \PostFinanceCheckout\Sdk\Model\TransactionAmounts|null
+     */
+    public function getTransactionAmounts()
+    {
+        return $this->container['transaction_amounts'];
+    }
+
+    /**
+     * Sets transaction_amounts
+     *
+     * @param \PostFinanceCheckout\Sdk\Model\TransactionAmounts|null $transaction_amounts transaction_amounts
+     *
+     * @return self
+     */
+    public function setTransactionAmounts($transaction_amounts)
+    {
+        if (is_null($transaction_amounts)) {
+            throw new \InvalidArgumentException('non-nullable transaction_amounts cannot be null');
+        }
+        $this->container['transaction_amounts'] = $transaction_amounts;
 
         return $this;
     }

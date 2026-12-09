@@ -27,7 +27,7 @@ use \ArrayAccess;
 use \PostFinanceCheckout\Sdk\ObjectSerializer;
 
 /**
- * PaymentTerminalUpdate model
+ * CurrentAccountBalanceType model
  *
  * @category Class
  * @package     PostFinanceCheckout\Sdk
@@ -35,10 +35,10 @@ use \PostFinanceCheckout\Sdk\ObjectSerializer;
  * @license     Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version     5.2.3
+ * @version     5.3.0
  * @implements \ArrayAccess<string, mixed>
  */
-class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSerializable
+class CurrentAccountBalanceType implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -47,7 +47,7 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       *
       * @var string
       */
-    protected static $openAPIModelName = 'PaymentTerminal.Update';
+    protected static $openAPIModelName = 'CurrentAccountBalanceType';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -55,8 +55,9 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var string[]
       */
     protected static $openAPITypes = [
-        'name' => 'string',
-        'version' => 'int'
+        'name' => 'array<string,string>',
+        'description' => 'array<string,string>',
+        'id' => 'int'
     ];
 
     /**
@@ -68,7 +69,8 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPIFormats = [
         'name' => null,
-        'version' => 'int32'
+        'description' => null,
+        'id' => 'int64'
     ];
 
     /**
@@ -78,7 +80,8 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static array $openAPINullables = [
         'name' => false,
-        'version' => false
+        'description' => false,
+        'id' => false
     ];
 
     /**
@@ -168,7 +171,8 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $attributeMap = [
         'name' => 'name',
-        'version' => 'version'
+        'description' => 'description',
+        'id' => 'id'
     ];
 
     /**
@@ -178,7 +182,8 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $setters = [
         'name' => 'setName',
-        'version' => 'setVersion'
+        'description' => 'setDescription',
+        'id' => 'setId'
     ];
 
     /**
@@ -188,7 +193,8 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $getters = [
         'name' => 'getName',
-        'version' => 'getVersion'
+        'description' => 'getDescription',
+        'id' => 'getId'
     ];
 
     /**
@@ -249,7 +255,8 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
     public function __construct(?array $data = null)
     {
         $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('version', $data ?? [], null);
+        $this->setIfExists('description', $data ?? [], null);
+        $this->setIfExists('id', $data ?? [], null);
     }
 
     /**
@@ -279,13 +286,6 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $invalidProperties = [];
 
-        if (!is_null($this->container['name']) && (mb_strlen($this->container['name']) > 100)) {
-            $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 100.";
-        }
-
-        if ($this->container['version'] === null) {
-            $invalidProperties[] = "'version' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -304,7 +304,7 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets name
      *
-     * @return string|null
+     * @return array<string,string>|null
      */
     public function getName()
     {
@@ -314,7 +314,7 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets name
      *
-     * @param string|null $name The name used to identify the payment terminal.
+     * @param array<string,string>|null $name The localized name of the object.
      *
      * @return self
      */
@@ -323,38 +323,61 @@ class PaymentTerminalUpdate implements ModelInterface, ArrayAccess, \JsonSeriali
         if (is_null($name)) {
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
-        if ((mb_strlen($name) > 100)) {
-            throw new \InvalidArgumentException('invalid length for $name when calling PaymentTerminalUpdate., must be smaller than or equal to 100.');
-        }
-
         $this->container['name'] = $name;
 
         return $this;
     }
 
     /**
-     * Gets version
+     * Gets description
      *
-     * @return int
+     * @return array<string,string>|null
      */
-    public function getVersion()
+    public function getDescription()
     {
-        return $this->container['version'];
+        return $this->container['description'];
     }
 
     /**
-     * Sets version
+     * Sets description
      *
-     * @param int $version The version number indicates the version of the entity. The version is incremented whenever the entity is changed.
+     * @param array<string,string>|null $description The localized description of the object.
      *
      * @return self
      */
-    public function setVersion($version)
+    public function setDescription($description)
     {
-        if (is_null($version)) {
-            throw new \InvalidArgumentException('non-nullable version cannot be null');
+        if (is_null($description)) {
+            throw new \InvalidArgumentException('non-nullable description cannot be null');
         }
-        $this->container['version'] = $version;
+        $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets id
+     *
+     * @return int|null
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param int|null $id A unique identifier for the object.
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
+        }
+        $this->container['id'] = $id;
 
         return $this;
     }

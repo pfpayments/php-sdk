@@ -48,7 +48,7 @@ use PostFinanceCheckout\Sdk\Auth\HttpBearerAuth;
  * @license  Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version  5.2.3
+ * @version  5.3.0
  */
 class SubscriptionsService
 {
@@ -1830,7 +1830,7 @@ class SubscriptionsService
      *
      * @param int $id id (required)
      * @param int $space Specifies the ID of the space the operation should be executed in. (required)
-     * @param \PostFinanceCheckout\Sdk\Model\SubscriptionUpdateRequest $subscription_update_request subscription_update_request (required)
+     * @param \PostFinanceCheckout\Sdk\Model\SubscriptionPartialUpdateRequest $subscription_partial_update_request subscription_partial_update_request (required)
      * @param string[]|null $expand expand (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchSubscriptionsId'] to see the possible values for this operation
      *
@@ -1838,9 +1838,9 @@ class SubscriptionsService
      * @throws \InvalidArgumentException
      * @return \PostFinanceCheckout\Sdk\Model\Subscription|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse
      */
-    public function patchSubscriptionsId(int $id, int $space, \PostFinanceCheckout\Sdk\Model\SubscriptionUpdateRequest $subscription_update_request, ?array $expand = null, string $contentType = self::contentTypes['patchSubscriptionsId'][0])
+    public function patchSubscriptionsId(int $id, int $space, \PostFinanceCheckout\Sdk\Model\SubscriptionPartialUpdateRequest $subscription_partial_update_request, ?array $expand = null, string $contentType = self::contentTypes['patchSubscriptionsId'][0])
     {
-        list($response) = $this->patchSubscriptionsIdWithHttpInfo($id, $space, $subscription_update_request, $expand, $contentType);
+        list($response) = $this->patchSubscriptionsIdWithHttpInfo($id, $space, $subscription_partial_update_request, $expand, $contentType);
         return $response;
     }
 
@@ -1851,7 +1851,7 @@ class SubscriptionsService
      *
      * @param int $id id (required)
      * @param int $space Specifies the ID of the space the operation should be executed in. (required)
-     * @param \PostFinanceCheckout\Sdk\Model\SubscriptionUpdateRequest $subscription_update_request subscription_update_request (required)
+     * @param \PostFinanceCheckout\Sdk\Model\SubscriptionPartialUpdateRequest $subscription_partial_update_request subscription_partial_update_request (required)
      * @param string[]|null $expand expand (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchSubscriptionsId'] to see the possible values for this operation
      *
@@ -1859,9 +1859,9 @@ class SubscriptionsService
      * @throws \InvalidArgumentException
      * @return array of \PostFinanceCheckout\Sdk\Model\Subscription|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function patchSubscriptionsIdWithHttpInfo(int $id, int $space, \PostFinanceCheckout\Sdk\Model\SubscriptionUpdateRequest $subscription_update_request, ?array $expand = null, string $contentType = self::contentTypes['patchSubscriptionsId'][0])
+    public function patchSubscriptionsIdWithHttpInfo(int $id, int $space, \PostFinanceCheckout\Sdk\Model\SubscriptionPartialUpdateRequest $subscription_partial_update_request, ?array $expand = null, string $contentType = self::contentTypes['patchSubscriptionsId'][0])
     {
-        $request = $this->patchSubscriptionsIdRequest($id, $space, $subscription_update_request, $expand, $contentType);
+        $request = $this->patchSubscriptionsIdRequest($id, $space, $subscription_partial_update_request, $expand, $contentType);
 
         try {
             $requestTimeout = $this->config->getRequestTimeout();
@@ -2095,14 +2095,14 @@ class SubscriptionsService
      *
      * @param int $id id (required)
      * @param int $space Specifies the ID of the space the operation should be executed in. (required)
-     * @param \PostFinanceCheckout\Sdk\Model\SubscriptionUpdateRequest $subscription_update_request subscription_update_request (required)
+     * @param \PostFinanceCheckout\Sdk\Model\SubscriptionPartialUpdateRequest $subscription_partial_update_request subscription_partial_update_request (required)
      * @param string[]|null $expand expand (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchSubscriptionsId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function patchSubscriptionsIdRequest(int $id, int $space, \PostFinanceCheckout\Sdk\Model\SubscriptionUpdateRequest $subscription_update_request, ?array $expand = null, string $contentType = self::contentTypes['patchSubscriptionsId'][0])
+    public function patchSubscriptionsIdRequest(int $id, int $space, \PostFinanceCheckout\Sdk\Model\SubscriptionPartialUpdateRequest $subscription_partial_update_request, ?array $expand = null, string $contentType = self::contentTypes['patchSubscriptionsId'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -2119,10 +2119,10 @@ class SubscriptionsService
             );
         }
 
-        // verify the required parameter 'subscription_update_request' is set
-        if ($subscription_update_request === null || (is_array($subscription_update_request) && count($subscription_update_request) === 0)) {
+        // verify the required parameter 'subscription_partial_update_request' is set
+        if ($subscription_partial_update_request === null || (is_array($subscription_partial_update_request) && count($subscription_partial_update_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $subscription_update_request when calling patchSubscriptionsId'
+                'Missing the required parameter $subscription_partial_update_request when calling patchSubscriptionsId'
             );
         }
 
@@ -2168,12 +2168,12 @@ class SubscriptionsService
         );
 
         // for model (json/xml)
-        if (isset($subscription_update_request)) {
+        if (isset($subscription_partial_update_request)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($subscription_update_request));
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($subscription_partial_update_request));
             } else {
-                $httpBody = $subscription_update_request;
+                $httpBody = $subscription_partial_update_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

@@ -196,6 +196,36 @@ Web Api client: [*link*](https://checkout.postfinance.ch//api/client)<br>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /application-users/{userId}/keys
   &nbsp;&nbsp;&nbsp;&nbsp;Generate a new authentication key
   <br><br>
+- <strong>BalancesService</strong><br>
+  &nbsp;&nbsp;* <code>getAccountBalances</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /account/balances
+  &nbsp;&nbsp;&nbsp;&nbsp;List all balances
+  <br><br>
+- <strong>BalancesService</strong><br>
+  &nbsp;&nbsp;* <code>getAccountBalancesBalanceIdPayouts</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /account/balances/{balanceId}/payouts
+  &nbsp;&nbsp;&nbsp;&nbsp;List the payouts of a balance
+  <br><br>
+- <strong>BalancesService</strong><br>
+  &nbsp;&nbsp;* <code>getAccountBalancesBalanceIdPayoutsId</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /account/balances/{balanceId}/payouts/{id}
+  &nbsp;&nbsp;&nbsp;&nbsp;Retrieve a payout
+  <br><br>
+- <strong>BalancesService</strong><br>
+  &nbsp;&nbsp;* <code>getAccountBalancesBalanceIdPayoutsIdReportsDetails</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /account/balances/{balanceId}/payouts/{id}/reports/details
+  &nbsp;&nbsp;&nbsp;&nbsp;Retrieve a payout details report
+  <br><br>
+- <strong>BalancesService</strong><br>
+  &nbsp;&nbsp;* <code>getAccountBalancesBalanceIdPayoutsIdReportsSummary</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /account/balances/{balanceId}/payouts/{id}/reports/summary
+  &nbsp;&nbsp;&nbsp;&nbsp;Retrieve a payout summary report
+  <br><br>
+- <strong>BalancesService</strong><br>
+  &nbsp;&nbsp;* <code>getAccountBalancesId</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /account/balances/{id}
+  &nbsp;&nbsp;&nbsp;&nbsp;Retrieve a balance
+  <br><br>
 - <strong>BankAccountsService</strong><br>
   &nbsp;&nbsp;* <code>getPaymentBankAccounts</code>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /payment/bank-accounts
@@ -962,6 +992,11 @@ Web Api client: [*link*](https://checkout.postfinance.ch//api/client)<br>
   &nbsp;&nbsp;&nbsp;&nbsp;List all members of the space
   <br><br>
 - <strong>MerchantApplicationsService</strong><br>
+  &nbsp;&nbsp;* <code>getOnboardingMerchantApplicationsByAccount</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /onboarding/merchant-applications/by-account
+  &nbsp;&nbsp;&nbsp;&nbsp;Retrieve a merchant application by account
+  <br><br>
+- <strong>MerchantApplicationsService</strong><br>
   &nbsp;&nbsp;* <code>getOnboardingMerchantApplicationsIdStatus</code>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /onboarding/merchant-applications/{id}/status
   &nbsp;&nbsp;&nbsp;&nbsp;Retrieve a merchant application status
@@ -980,6 +1015,11 @@ Web Api client: [*link*](https://checkout.postfinance.ch//api/client)<br>
   &nbsp;&nbsp;* <code>postOnboardingMerchantApplications</code>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /onboarding/merchant-applications
   &nbsp;&nbsp;&nbsp;&nbsp;Create a merchant application
+  <br><br>
+- <strong>MerchantApplicationsService</strong><br>
+  &nbsp;&nbsp;* <code>postOnboardingMerchantApplicationsIdSubmit</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /onboarding/merchant-applications/{id}/submit
+  &nbsp;&nbsp;&nbsp;&nbsp;Submit a merchant application and create an organization
   <br><br>
 - <strong>PaymentConnectorConfigurationsService</strong><br>
   &nbsp;&nbsp;* <code>deletePaymentConnectorConfigurationsId</code>
@@ -2066,6 +2106,11 @@ Web Api client: [*link*](https://checkout.postfinance.ch//api/client)<br>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /subscriptions/{id}/upgrade-product
   &nbsp;&nbsp;&nbsp;&nbsp;Upgrade a subscription&#39;s product
   <br><br>
+- <strong>TerminalConfigurationsService</strong><br>
+  &nbsp;&nbsp;* <code>postPaymentPointOfSaleConfigurations</code>
+  &nbsp;&nbsp;&nbsp;&nbsp;<strong>POST</strong> /payment/point-of-sale/configurations
+  &nbsp;&nbsp;&nbsp;&nbsp;Create a terminal configuration
+  <br><br>
 - <strong>TerminalLocationsService</strong><br>
   &nbsp;&nbsp;* <code>getPaymentPointOfSaleLocations</code>
   &nbsp;&nbsp;&nbsp;&nbsp;<strong>GET</strong> /payment/point-of-sale/locations
@@ -2703,6 +2748,9 @@ Additional Api models documentation: [*link*](https://checkout.postfinance.ch/en
 * <strong>AuthenticatedCardData</strong>
 * <strong>AuthenticatedCardDataCreate</strong>
 * <strong>AuthenticatedCardRequest</strong>
+* <strong>Balance</strong>
+* <strong>BalanceDetails</strong>
+* <strong>BalanceListResponse</strong>
 * <strong>BankAccount</strong>
 * <strong>BankAccountEnvironment</strong>
 * <strong>BankAccountListResponse</strong>
@@ -2774,6 +2822,9 @@ Additional Api models documentation: [*link*](https://checkout.postfinance.ch/en
 * <strong>CurrencyBankAccountSearchResponse</strong>
 * <strong>CurrencyListResponse</strong>
 * <strong>CurrencySearchResponse</strong>
+* <strong>CurrentAccountBalanceState</strong>
+* <strong>CurrentAccountBalanceType</strong>
+* <strong>CurrentAccountWithdrawalState</strong>
 * <strong>Customer</strong>
 * <strong>CustomerActive</strong>
 * <strong>CustomerAddress</strong>
@@ -2904,6 +2955,8 @@ Additional Api models documentation: [*link*](https://checkout.postfinance.ch/en
 * <strong>MerchantApplicationDataDto</strong>
 * <strong>MerchantApplicationState</strong>
 * <strong>MerchantApplicationStatusDto</strong>
+* <strong>MerchantApplicationSubmitRequestDto</strong>
+* <strong>MerchantApplicationSubmittedDto</strong>
 * <strong>MerchantBankDetailsDto</strong>
 * <strong>MerchantCompanyDetailsDto</strong>
 * <strong>MerchantContractRevenueDto</strong>
@@ -2971,6 +3024,8 @@ Additional Api models documentation: [*link*](https://checkout.postfinance.ch/en
 * <strong>PaymentTerminalAddress</strong>
 * <strong>PaymentTerminalAddressCreate</strong>
 * <strong>PaymentTerminalConfiguration</strong>
+* <strong>PaymentTerminalConfigurationCrudModel</strong>
+* <strong>PaymentTerminalConfigurationCrudModelCreate</strong>
 * <strong>PaymentTerminalConfigurationState</strong>
 * <strong>PaymentTerminalConfigurationVersion</strong>
 * <strong>PaymentTerminalConfigurationVersionState</strong>
@@ -2989,8 +3044,12 @@ Additional Api models documentation: [*link*](https://checkout.postfinance.ch/en
 * <strong>PaymentTerminalTransactionSummary</strong>
 * <strong>PaymentTerminalTransactionSummaryReference</strong>
 * <strong>PaymentTerminalType</strong>
-* <strong>PaymentTerminalUpdate</strong>
+* <strong>PaymentTerminalUpdateRequest</strong>
+* <strong>Payout</strong>
 * <strong>PayoutAccountInfo</strong>
+* <strong>PayoutDetails</strong>
+* <strong>PayoutListResponse</strong>
+* <strong>PayoutSummaryLine</strong>
 * <strong>Permission</strong>
 * <strong>PermissionListResponse</strong>
 * <strong>PermissionSearchResponse</strong>
@@ -3077,6 +3136,7 @@ Additional Api models documentation: [*link*](https://checkout.postfinance.ch/en
 * <strong>SalesChannel</strong>
 * <strong>SalesChannelListResponse</strong>
 * <strong>SalesChannelSearchResponse</strong>
+* <strong>SalesChannelType</strong>
 * <strong>Scope</strong>
 * <strong>ScopeSingleSignOnProvider</strong>
 * <strong>Setter</strong>
@@ -3144,6 +3204,7 @@ Additional Api models documentation: [*link*](https://checkout.postfinance.ch/en
 * <strong>SubscriptionMetricUpdate</strong>
 * <strong>SubscriptionMetricUsageReport</strong>
 * <strong>SubscriptionMetricUsageReportCreate</strong>
+* <strong>SubscriptionPartialUpdateRequest</strong>
 * <strong>SubscriptionPending</strong>
 * <strong>SubscriptionPeriodBill</strong>
 * <strong>SubscriptionPeriodBillListResponse</strong>
@@ -3209,6 +3270,7 @@ Additional Api models documentation: [*link*](https://checkout.postfinance.ch/en
 * <strong>TokenizedCardRequest</strong>
 * <strong>TrackingNumberRequest</strong>
 * <strong>Transaction</strong>
+* <strong>TransactionAmounts</strong>
 * <strong>TransactionClientPlatformInformation</strong>
 * <strong>TransactionComment</strong>
 * <strong>TransactionCommentActive</strong>

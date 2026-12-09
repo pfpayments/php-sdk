@@ -48,7 +48,7 @@ use PostFinanceCheckout\Sdk\Auth\HttpBearerAuth;
  * @license  Apache-2.0
  * The Apache License, Version 2.0
  * See the full license at https://www.apache.org/licenses/LICENSE-2.0.txt
- * @version  5.2.3
+ * @version  5.3.0
  */
 class PaymentTerminalsService
 {
@@ -2512,7 +2512,7 @@ class PaymentTerminalsService
      *
      * @param int $id id (required)
      * @param int $space Specifies the ID of the space the operation should be executed in. (required)
-     * @param \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdate $payment_terminal_update payment_terminal_update (required)
+     * @param \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdateRequest $payment_terminal_update_request payment_terminal_update_request (required)
      * @param string[]|null $expand expand (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchPaymentTerminalsId'] to see the possible values for this operation
      *
@@ -2520,9 +2520,9 @@ class PaymentTerminalsService
      * @throws \InvalidArgumentException
      * @return \PostFinanceCheckout\Sdk\Model\PaymentTerminal|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse
      */
-    public function patchPaymentTerminalsId(int $id, int $space, \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdate $payment_terminal_update, ?array $expand = null, string $contentType = self::contentTypes['patchPaymentTerminalsId'][0])
+    public function patchPaymentTerminalsId(int $id, int $space, \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdateRequest $payment_terminal_update_request, ?array $expand = null, string $contentType = self::contentTypes['patchPaymentTerminalsId'][0])
     {
-        list($response) = $this->patchPaymentTerminalsIdWithHttpInfo($id, $space, $payment_terminal_update, $expand, $contentType);
+        list($response) = $this->patchPaymentTerminalsIdWithHttpInfo($id, $space, $payment_terminal_update_request, $expand, $contentType);
         return $response;
     }
 
@@ -2533,7 +2533,7 @@ class PaymentTerminalsService
      *
      * @param int $id id (required)
      * @param int $space Specifies the ID of the space the operation should be executed in. (required)
-     * @param \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdate $payment_terminal_update payment_terminal_update (required)
+     * @param \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdateRequest $payment_terminal_update_request payment_terminal_update_request (required)
      * @param string[]|null $expand expand (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchPaymentTerminalsId'] to see the possible values for this operation
      *
@@ -2541,9 +2541,9 @@ class PaymentTerminalsService
      * @throws \InvalidArgumentException
      * @return array of \PostFinanceCheckout\Sdk\Model\PaymentTerminal|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse|\PostFinanceCheckout\Sdk\Model\RestApiErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function patchPaymentTerminalsIdWithHttpInfo(int $id, int $space, \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdate $payment_terminal_update, ?array $expand = null, string $contentType = self::contentTypes['patchPaymentTerminalsId'][0])
+    public function patchPaymentTerminalsIdWithHttpInfo(int $id, int $space, \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdateRequest $payment_terminal_update_request, ?array $expand = null, string $contentType = self::contentTypes['patchPaymentTerminalsId'][0])
     {
-        $request = $this->patchPaymentTerminalsIdRequest($id, $space, $payment_terminal_update, $expand, $contentType);
+        $request = $this->patchPaymentTerminalsIdRequest($id, $space, $payment_terminal_update_request, $expand, $contentType);
 
         try {
             $requestTimeout = $this->config->getRequestTimeout();
@@ -2777,14 +2777,14 @@ class PaymentTerminalsService
      *
      * @param int $id id (required)
      * @param int $space Specifies the ID of the space the operation should be executed in. (required)
-     * @param \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdate $payment_terminal_update payment_terminal_update (required)
+     * @param \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdateRequest $payment_terminal_update_request payment_terminal_update_request (required)
      * @param string[]|null $expand expand (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['patchPaymentTerminalsId'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function patchPaymentTerminalsIdRequest(int $id, int $space, \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdate $payment_terminal_update, ?array $expand = null, string $contentType = self::contentTypes['patchPaymentTerminalsId'][0])
+    public function patchPaymentTerminalsIdRequest(int $id, int $space, \PostFinanceCheckout\Sdk\Model\PaymentTerminalUpdateRequest $payment_terminal_update_request, ?array $expand = null, string $contentType = self::contentTypes['patchPaymentTerminalsId'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -2801,10 +2801,10 @@ class PaymentTerminalsService
             );
         }
 
-        // verify the required parameter 'payment_terminal_update' is set
-        if ($payment_terminal_update === null || (is_array($payment_terminal_update) && count($payment_terminal_update) === 0)) {
+        // verify the required parameter 'payment_terminal_update_request' is set
+        if ($payment_terminal_update_request === null || (is_array($payment_terminal_update_request) && count($payment_terminal_update_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $payment_terminal_update when calling patchPaymentTerminalsId'
+                'Missing the required parameter $payment_terminal_update_request when calling patchPaymentTerminalsId'
             );
         }
 
@@ -2850,12 +2850,12 @@ class PaymentTerminalsService
         );
 
         // for model (json/xml)
-        if (isset($payment_terminal_update)) {
+        if (isset($payment_terminal_update_request)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
-                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($payment_terminal_update));
+                $httpBody = \GuzzleHttp\Utils::jsonEncode(ObjectSerializer::sanitizeForSerialization($payment_terminal_update_request));
             } else {
-                $httpBody = $payment_terminal_update;
+                $httpBody = $payment_terminal_update_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
