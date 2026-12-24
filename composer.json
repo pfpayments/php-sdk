@@ -1,6 +1,6 @@
 {
     "name": "postfinancecheckout/sdk",
-    "version": "5.3.0",
+    "version": "5.3.1",
     "description": "PostFinance Checkout SDK for PHP",
     "keywords": [
         "postfinancecheckout",
@@ -15,7 +15,7 @@
         {
             "name": "PostFinance Ltd",
             "email": "checkout@postfinance.ch",
-            "homepage": "https://postfinance.ch/en/business/products/e-commerce/postfinance-checkout-all-in-one.html"
+            "homepage": "https://www.postfinance.ch/en/business/products/payment-collection/online-shop.html"
         }
     ],
     "require": {
